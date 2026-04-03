@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>冬瓜皮贸易有限公司 | Winter Melon Trading Co., Ltd.</title>
+    <meta name="description" content="专业冬瓜产品出口商，提供冬瓜糖、冬瓜茶等优质冬瓜制品，出口至全球市场">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #2D5016;
+            --primary-light: #4A7C23;
+            --secondary: #8BC34A;
+            --accent: #FF6F00;
+            --bg-light: #F5F9F0;
+            --text-dark: #1A1A1A;
+            --text-gray: #666;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Noto Sans SC', 'Noto Sans', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--bg-light);
+        }
+        body.en { font-family: 'Noto Sans', 'Noto Sans SC', sans-serif; }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+        .nav-left { display: flex; align-items: center; gap: 2rem; }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo-icon { font-size: 1.6rem; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .lang-switch { display: flex; gap: 0.5rem; align-items: center; }
+        .lang-btn {
+            padding: 0.4rem 0.8rem;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        .lang-btn.active { background: var(--primary); color: white; }
+        .lang-btn:hover { background: var(--primary); color: white; }
+        .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .nav-toggle span { width: 25px; height: 3px; background: var(--primary); border-radius: 2px; }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 5% 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 80%;
+            height: 200%;
+            background: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23ffffff' fill-opacity='0.05' d='M100 20 L180 100 L100 180 L20 100 Z'/%3E%3C/svg%3E");
+            background-size: 100px;
+            animation: float 20s linear infinite;
+        }
+        @keyframes float {
+            from { transform: translateY(0) rotate(0deg); }
+            to { transform: translateY(-100px) rotate(5deg); }
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 900px; }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-primary:hover { background: #E65100; transform: translateY(-2px); }
+        .btn-secondary { background: transparent; color: white; border: 2px solid white; }
+        .btn-secondary:hover { background: white; color: var(--primary); }
+
+        /* Sections */
+        section { padding: 100px 5%; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .section-header p { color: var(--text-gray); max-width: 600px; margin: 0 auto; }
+
+        /* About Section */
+        .about { background: white; }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(45,80,22,0.15);
+        }
+        .about-image-placeholder {
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary-light) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+        }
+        .about-image-placeholder span {
+            font-size: 1rem;
+            margin-top: 1rem;
+            color: rgba(255,255,255,0.8);
+            font-weight: 300;
+        }
+        .about-content h3 { font-size: 1.8rem; color: var(--primary); margin-bottom: 1.5rem; }
+        .about-content p { color: var(--text-gray); margin-bottom: 1.5rem; }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+        .stat-item { text-align: center; padding: 1.5rem; background: var(--bg-light); border-radius: 12px; }
+        .stat-number { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--accent); font-weight: 700; }
+        .stat-label { font-size: 0.85rem; color: var(--text-gray); }
+
+        /* Products Section */
+        .products { background: var(--bg-light); }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(45,80,22,0.15); }
+        .product-image {
+            aspect-ratio: 16/10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .product-image.winter-melon-candy { background: linear-gradient(135deg, #FFE082 0%, #FFB300 100%); }
+        .product-image.winter-melon-tea { background: linear-gradient(135deg, #A5D6A7 0%, #4CAF50 100%); }
+        .product-image.winter-melon-slice { background: linear-gradient(135deg, #C8E6C9 0%, #81C784 100%); }
+        .product-image.winter-melon-powder { background: linear-gradient(135deg, #FFF9C4 0%, #FFC107 100%); }
+        .product-image-icon { font-size: 4rem; margin-bottom: 0.5rem; }
+        .product-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .product-info { padding: 1.5rem; }
+        .product-info h3 { font-size: 1.3rem; color: var(--primary); margin-bottom: 0.3rem; }
+        .product-info .en-name { color: var(--secondary); font-size: 0.9rem; margin-bottom: 1rem; font-style: italic; }
+        .product-info p { color: var(--text-gray); font-size: 0.95rem; margin-bottom: 1rem; }
+        .product-specs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .spec-tag { background: var(--bg-light); color: var(--text-dark); padding: 0.3rem 0.8rem; border-radius: 6px; font-size: 0.8rem; }
+
+        /* Why Choose Us */
+        .why-us {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+        }
+        .why-us .section-header h2, .why-us .section-header p { color: white; }
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .why-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+        .why-item:hover { background: rgba(255,255,255,0.2); transform: translateY(-5px); }
+        .why-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .why-item h3 { font-size: 1.2rem; margin-bottom: 0.8rem; }
+        .why-item p { font-size: 0.9rem; opacity: 0.9; }
+
+        /* Contact Section */
+        .contact { background: white; }
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .contact-info h3 { font-size: 1.8rem; color: var(--primary); margin-bottom: 1.5rem; }
+        .contact-info p { color: var(--text-gray); margin-bottom: 2rem; }
+        .contact-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        .contact-text h4 { color: var(--text-dark); margin-bottom: 0.3rem; }
+        .contact-text p { margin: 0; color: var(--text-gray); }
+        .contact-form { background: var(--bg-light); padding: 2.5rem; border-radius: 20px; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-dark); }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: white;
+            transition: all 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(45,80,22,0.1);
+        }
+        .form-group textarea { min-height: 120px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .submit-btn:hover { background: #E65100; transform: translateY(-2px); }
+
+        /* Footer */
+        footer { background: var(--text-dark); color: white; padding: 60px 5% 30px; }
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+        .footer-brand h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .footer-brand p { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+        .footer-links h4 { margin-bottom: 1rem; color: var(--secondary); }
+        .footer-links a { display: block; color: rgba(255,255,255,0.7); text-decoration: none; margin-bottom: 0.5rem; transition: color 0.3s; }
+        .footer-links a:hover { color: white; }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Language switching */
+        .zh-only { display: inline; }
+        .en-only { display: none; }
+        body.en .zh-only { display: none; }
+        body.en .en-only { display: inline; }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+            .nav-links.active { display: flex; }
+            .nav-toggle { display: flex; }
+            .about-grid, .contact-container { grid-template-columns: 1fr; }
+            .about-image { order: -1; }
+            .stats { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; }
+            .lang-btn { padding: 0.3rem 0.5rem; font-size: 0.75rem; }
+        }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.6s ease-out; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="zh">
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-left">
+            <a href="#" class="logo">
+                <span class="logo-icon">🎃</span>
+                <span class="zh-only">冬瓜皮贸易</span>
+                <span class="en-only">Winter Melon</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about"><span class="zh-only">关于我们</span><span class="en-only">About Us</span></a></li>
+                <li><a href="#products"><span class="zh-only">产品中心</span><span class="en-only">Products</span></a></li>
+                <li><a href="#why-us"><span class="zh-only">为什么选择我们</span><span class="en-only">Why Us</span></a></li>
+                <li><a href="#contact"><span class="zh-only">联系我们</span><span class="en-only">Contact</span></a></li>
+            </ul>
+        </div>
+        <div class="lang-switch">
+            <button class="lang-btn zh active" onclick="setLang('zh')">中文</button>
+            <button class="lang-btn en" onclick="setLang('en')">EN</button>
+        </div>
+        <div class="nav-toggle" onclick="toggleNav()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge zh-only">🌍 专注全球冬瓜制品出口</span>
+            <span class="hero-badge en-only">🌍 Global Winter Melon Products Exporter</span>
+            <h1 class="zh-only">冬瓜皮贸易有限公司</h1>
+            <h1 class="en-only">Winter Melon Trading Co., Ltd.</h1>
+            <p class="zh-only">源自中国的优质冬瓜制品，为全球客户带来天然、健康、美味的冬瓜系列产品。从传统冬瓜糖到创新冬瓜茶，我们致力于将中国冬瓜文化推向世界。</p>
+            <p class="en-only">Premium winter melon products from China, delivering natural, healthy, and delicious winter melon series to global customers. From traditional winter melon candy to innovative winter melon tea, we bring Chinese winter melon culture to the world.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn btn-primary">
+                    <span class="zh-only">查看产品</span><span class="en-only">View Products</span><span>→</span>
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <span class="zh-only">获取报价</span><span class="en-only">Get Quote</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-grid">
+            <div class="about-image">
+                <div class="about-image-placeholder">
+                    🎃
+                    <span class="zh-only">冬瓜原料基地</span>
+                    <span class="en-only">Winter Melon Base</span>
+                </div>
+            </div>
+            <div class="about-content">
+                <h3 class="zh-only">关于冬瓜皮贸易</h3>
+                <h3 class="en-only">About Winter Melon Trading</h3>
+                
+                <p class="zh-only">冬瓜皮贸易有限公司是一家专业从事冬瓜系列产品研发、生产和出口的贸易企业。我们坐落于中国冬瓜主产区，拥有优质的原料供应基地和先进的加工设备。</p>
+                <p class="en-only">Winter Melon Trading Co., Ltd. is a professional trading company specializing in R&D, production, and export of winter melon products. Located in China's main winter melon producing region with high-quality raw material bases.</p>
+                
+                <p class="zh-only">公司主营产品包括冬瓜糖、冬瓜茶原料、冬瓜干片、冬瓜粉等，产品远销东南亚、中东、欧洲、美洲等地区，深受国际客户信赖。</p>
+                <p class="en-only">Our products include winter melon candy, winter melon tea, dried slices, and powder, exported to Southeast Asia, Middle East, Europe, and Americas, trusted by international customers.</p>
+                
+                <p class="zh-only">我们秉持"品质第一、诚信经营"的原则，为全球客户提供优质、安全、健康的冬瓜制品。</p>
+                <p class="en-only">We adhere to "Quality First, Integrity Operations" to provide global customers with premium, safe, and healthy winter melon products.</p>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label zh-only">年行业经验</div>
+                        <div class="stat-label en-only">Years Experience</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">30+</div>
+                        <div class="stat-label zh-only">出口国家</div>
+                        <div class="stat-label en-only">Countries</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1000T</div>
+                        <div class="stat-label zh-only">年产能/吨</div>
+                        <div class="stat-label en-only">Annual Capacity</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="section-header">
+            <h2 class="zh-only">产品中心</h2>
+            <h2 class="en-only">Our Products</h2>
+            <p class="zh-only">精选优质冬瓜原料，采用先进工艺，为您提供多样化的冬瓜产品选择</p>
+            <p class="en-only">Selected premium winter melon raw materials with advanced technology for diversified product choices</p>
+        </div>
+        <div class="products-grid">
+            <!-- Product 1: Winter Melon Candy -->
+            <div class="product-card fade-in">
+                <div class="product-image winter-melon-candy">
+                    <span class="product-image-icon">🍬</span>
+                    <span class="product-tag zh-only">热销产品</span>
+                    <span class="product-tag en-only">Best Seller</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="zh-only">冬瓜糖</h3>
+                    <h3 class="en-only">Winter Melon Candy</h3>
+                    <p class="en-name">Wax Gourd Candy</p>
+                    <p class="zh-only">精选优质冬瓜经传统工艺熬制而成，保留冬瓜天然清香，甜而不腻。可直接食用或用于烘焙、甜品制作。</p>
+                    <p class="en-only">Premium winter melon boiled with traditional craftsmanship, retaining natural fragrance. Sweet but not greasy, perfect for direct consumption, baking, and desserts.</p>
+                    <div class="product-specs">
+                        <span class="spec-tag zh-only">多种规格</span><span class="spec-tag en-only">Multi-size</span>
+                        <span class="spec-tag zh-only">可定制包装</span><span class="spec-tag en-only">Custom Packaging</span>
+                        <span class="spec-tag zh-only">FOB/CIF</span><span class="spec-tag en-only">FOB/CIF</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2: Winter Melon Tea -->
+            <div class="product-card fade-in">
+                <div class="product-image winter-melon-tea">
+                    <span class="product-image-icon">🍵</span>
+                    <span class="product-tag zh-only">新品推荐</span>
+                    <span class="product-tag en-only">New Arrival</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="zh-only">冬瓜茶砖</h3>
+                    <h3 class="en-only">Winter Melon Tea Brick</h3>
+                    <p class="en-name">Dong Gua Tea</p>
+                    <p class="zh-only">传统冬瓜茶原料，精心配比，开水冲泡即可饮用。清热解暑，是东南亚地区备受欢迎的夏日饮品。</p>
+                    <p class="en-only">Traditional winter melon tea raw material with precise proportions. Just add hot water to brew. Cooling and refreshing, a popular summer drink in Southeast Asia.</p>
+                    <div class="product-specs">
+                        <span class="spec-tag zh-only">即冲即饮</span><span class="spec-tag en-only">Instant Brew</span>
+                        <span class="spec-tag zh-only">无添加</span><span class="spec-tag en-only">No Additives</span>
+                        <span class="spec-tag zh-only">茶饮原料</span><span class="spec-tag en-only">Tea Ingredient</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3: Dried Winter Melon Slices -->
+            <div class="product-card fade-in">
+                <div class="product-image winter-melon-slice">
+                    <span class="product-image-icon">🥒</span>
+                    <span class="product-tag zh-only">品质优良</span>
+                    <span class="product-tag en-only">Premium Quality</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="zh-only">冬瓜干片</h3>
+                    <h3 class="en-only">Dried Winter Melon Slices</h3>
+                    <p class="en-name">Dehydrated Wax Gourd</p>
+                    <p class="zh-only">新鲜冬瓜切片后经特殊工艺烘干，保留营养成分，便于储存和运输。广泛用于食品加工和出口贸易。</p>
+                    <p class="en-only">Fresh winter melon sliced and dehydrated with special technology, preserving nutrients. Easy to store and transport, widely used in food processing and export trade.</p>
+                    <div class="product-specs">
+                        <span class="spec-tag zh-only">脱水烘干</span><span class="spec-tag en-only">Dehydrated</span>
+                        <span class="spec-tag zh-only">便于运输</span><span class="spec-tag en-only">Easy Transport</span>
+                        <span class="spec-tag zh-only">食品级</span><span class="spec-tag en-only">Food Grade</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4: Winter Melon Powder -->
+            <div class="product-card fade-in">
+                <div class="product-image winter-melon-powder">
+                    <span class="product-image-icon">✨</span>
+                    <span class="product-tag zh-only">新品研发</span>
+                    <span class="product-tag en-only">R&D Product</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="zh-only">冬瓜粉</h3>
+                    <h3 class="en-only">Winter Melon Powder</h3>
+                    <p class="en-name">Wax Gourd Powder</p>
+                    <p class="zh-only">超细冬瓜粉末，可用于烘焙、饮料、乳制品等食品加工。溶解性好，易于搭配各种食品配方。</p>
+                    <p class="en-only">Ultra-fine winter melon powder for baking, beverages, dairy products, and more. Excellent solubility, easy to blend with various food formulas.</p>
+                    <div class="product-specs">
+                        <span class="spec-tag zh-only">超细粉末</span><span class="spec-tag en-only">Ultra-fine</span>
+                        <span class="spec-tag zh-only">溶解性好</span><span class="spec-tag en-only">High Solubility</span>
+                        <span class="spec-tag zh-only">工业原料</span><span class="spec-tag en-only">Industrial Use</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us" id="why-us">
+        <div class="section-header">
+            <h2 class="zh-only">为什么选择我们</h2>
+            <h2 class="en-only">Why Choose Us</h2>
+            <p class="zh-only">专业、品质、诚信 — 您值得信赖的冬瓜制品供应商</p>
+            <p class="en-only">Professionalism, Quality, Integrity — Your Trusted Winter Melon Products Supplier</p>
+        </div>
+        <div class="why-us-grid">
+            <div class="why-item fade-in">
+                <div class="why-icon">🏭</div>
+                <h3 class="zh-only">优质原料基地</h3>
+                <h3 class="en-only">Premium Raw Material Base</h3>
+                <p class="zh-only">自有冬瓜种植基地，从源头把控品质，确保原料天然、无污染</p>
+                <p class="en-only">Own winter melon planting base, quality control from the source, ensuring natural and pollution-free raw materials</p>
+            </div>
+            <div class="why-item fade-in">
+                <div class="why-icon">🔬</div>
+                <h3 class="zh-only">先进加工设备</h3>
+                <h3 class="en-only">Advanced Processing Equipment</h3>
+                <p class="zh-only">采用现代化生产线和检测设备，符合国际食品生产标准</p>
+                <p class="en-only">Modern production lines and testing equipment, meeting international food production standards</p>
+            </div>
+            <div class="why-item fade-in">
+                <div class="why-icon">📋</div>
+                <h3 class="zh-only">认证齐全</h3>
+                <h3 class="en-only">Full Certifications</h3>
+                <p class="zh-only">持有HACCP、ISO等国际认证，产品符合出口各国标准要求</p>
+                <p class="en-only">HACCP, ISO and other international certifications, products meet export standards of all countries</p>
+            </div>
+            <div class="why-item fade-in">
+                <div class="why-icon">🚢</div>
+                <h3 class="zh-only">全球物流</h3>
+                <h3 class="en-only">Global Logistics</h3>
+                <p class="zh-only">成熟的国际物流网络，支持FOB、CIF等多种贸易术语</p>
+                <p class="en-only">Mature international logistics network, supporting FOB, CIF and other trade terms</p>
+            </div>
+            <div class="why-item fade-in">
+                <div class="why-icon">💰</div>
+                <h3 class="zh-only">价格竞争力</h3>
+                <h3 class="en-only">Competitive Pricing</h3>
+                <p class="zh-only">自有基地+规模化生产，为您提供具有竞争力的出厂价格</p>
+                <p class="en-only">Own base + large-scale production, providing competitive factory prices</p>
+            </div>
+            <div class="why-item fade-in">
+                <div class="why-icon">🤝</div>
+                <h3 class="zh-only">定制服务</h3>
+                <h3 class="en-only">Custom OEM Service</h3>
+                <p class="zh-only">支持OEM定制，可根据客户需求提供个性化产品和包装</p>
+                <p class="en-only">OEM customization available, personalized products and packaging per client needs</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <h2 class="zh-only">联系我们</h2>
+            <h2 class="en-only">Contact Us</h2>
+            <p class="zh-only">期待与全球客户建立长期稳定的合作关系</p>
+            <p class="en-only">Looking Forward to Long-term Cooperation with Global Customers</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3 class="zh-only">开启合作之旅</h3>
+                <h3 class="en-only">Start Your Partnership Journey</h3>
+                
+                <p class="zh-only">无论您是寻求产品报价、了解定制服务，还是有任何疑问，都可以通过以下方式联系我们。我们的专业团队将在24小时内回复您的询盘。</p>
+                <p class="en-only">Whether you're looking for product quotes, custom services, or have any questions, contact us through the following methods. Our professional team will respond within 24 hours.</p>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-text">
+                        <h4>Email</h4>
+                        <p>sales@dongguapi.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-text">
+                        <h4 class="zh-only">联系电话</h4>
+                        <h4 class="en-only">Phone</h4>
+                        <p>+86 400-888-8888</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">💬</div>
+                    <div class="contact-text">
+                        <h4>WhatsApp / WeChat</h4>
+                        <p class="zh-only">欢迎添加在线沟通</p>
+                        <p class="en-only">Add us for online chat</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-text">
+                        <h4 class="zh-only">公司地址</h4>
+                        <h4 class="en-only">Company Address</h4>
+                        <p class="zh-only">浙江省杭州市余杭区某某路88号</p>
+                        <p class="en-only">88 XX Road, Yuhang District, Hangzhou, Zhejiang, China</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><span class="zh-only">您的姓名</span><span class="en-only">Your Name</span> *</label>
+                            <input type="text" id="name" name="name" placeholder="Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label><span class="zh-only">公司名称</span><span class="en-only">Company</span></label>
+                            <input type="text" id="company" name="company" placeholder="Company Name">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label><span class="zh-only">联系电话</span><span class="en-only">Phone</span></label>
+                            <input type="tel" id="phone" name="phone" placeholder="+86 xxx xxxx xxxx">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><span class="zh-only">感兴趣的产品</span><span class="en-only">Products of Interest</span></label>
+                        <select id="product" name="product">
+                            <option value="">-- <span class="zh-only">请选择</span><span class="en-only">Select</span> --</option>
+                            <option value="candy"><span class="zh-only">冬瓜糖</span><span class="en-only">Winter Melon Candy</span></option>
+                            <option value="tea"><span class="zh-only">冬瓜茶砖</span><span class="en-only">Winter Melon Tea</span></option>
+                            <option value="slices"><span class="zh-only">冬瓜干片</span><span class="en-only">Dried Slices</span></option>
+                            <option value="powder"><span class="zh-only">冬瓜粉</span><span class="en-only">Winter Melon Powder</span></option>
+                            <option value="other"><span class="zh-only">其他</span><span class="en-only">Other</span></option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><span class="zh-only">留言内容</span><span class="en-only">Message</span> *</label>
+                        <textarea id="message" name="message" placeholder="Describe your needs, inquiry quantity, target market..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <span class="zh-only">发送询盘</span>
+                        <span class="en-only">Send Inquiry</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>🎃 <span class="zh-only">冬瓜皮贸易有限公司</span><span class="en-only">Winter Melon Trading Co., Ltd.</span></h3>
+                <p class="zh-only">专业冬瓜产品出口商，为全球客户提供优质、健康、天然的冬瓜系列产品。</p>
+                <p class="en-only">Professional winter melon products exporter, providing premium, healthy, and natural winter melon products to global customers.</p>
+            </div>
+            <div class="footer-links">
+                <h4 class="zh-only">快速链接</h4>
+                <h4 class="en-only">Quick Links</h4>
+                <a href="#about"><span class="zh-only">关于我们</span><span class="en-only">About Us</span></a>
+                <a href="#products"><span class="zh-only">产品中心</span><span class="en-only">Products</span></a>
+                <a href="#why-us"><span class="zh-only">为什么选择我们</span><span class="en-only">Why Us</span></a>
+                <a href="#contact"><span class="zh-only">联系我们</span><span class="en-only">Contact</span></a>
+            </div>
+            <div class="footer-links">
+                <h4 class="zh-only">产品分类</h4>
+                <h4 class="en-only">Product Categories</h4>
+                <a href="#products"><span class="zh-only">冬瓜糖</span><span class="en-only">Winter Melon Candy</span></a>
+                <a href="#products"><span class="zh-only">冬瓜茶砖</span><span class="en-only">Winter Melon Tea</span></a>
+                <a href="#products"><span class="zh-only">冬瓜干片</span><span class="en-only">Dried Slices</span></a>
+                <a href="#products"><span class="zh-only">冬瓜粉</span><span class="en-only">Winter Melon Powder</span></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 <span class="zh-only">冬瓜皮贸易有限公司</span><span class="en-only">Winter Melon Trading Co., Ltd.</span> All Rights Reserved.</p>
+            <p style="margin-top: 0.5rem;">浙ICP备XXXXXXXX号 | Designed for Global Trade</p>
+        </div>
+    </footer>
+
+    <script>
+        // Language switching
+        function setLang(lang) {
+            document.body.className = lang;
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`.lang-btn.${lang}`).classList.add('active');
+            
+            localStorage.setItem('preferredLang', lang);
+        }
+
+        // Load saved language preference
+        const savedLang = localStorage.getItem('preferredLang');
+        if (savedLang) {
+            setLang(savedLang);
+        }
+
+        // Mobile navigation toggle
+        function toggleNav() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Close mobile nav when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const lang = document.body.className || 'zh';
+            if (lang === 'zh') {
+                alert('感谢您的询盘！我们会尽快与您联系。');
+            } else {
+                alert('Thank you for your inquiry! We will contact you soon.');
+            }
+            this.reset();
+        });
+    </script>
+</body>
+</html>
